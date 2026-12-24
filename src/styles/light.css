@@ -1,0 +1,37 @@
+/* The song's light. --song starts as the usual pink and fades to the color of the album artwork. */
+@property --song {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ff3b6b;
+}
+
+.site {
+  transition: --song 1.6s ease-in-out;
+}
+
+/* A glow over the bend and low in the sky on the pass */
+.haze,
+.pass .scene::before {
+  opacity: 0;
+  transition: opacity 1.6s ease-in-out;
+  pointer-events: none;
+}
+
+.lit .haze,
+.lit .pass .scene::before {
+  opacity: 1;
+}
+
+.haze {
+  background:
+    radial-gradient(30% 34% at 42% 48%, color-mix(in srgb, var(--song) 60%, transparent), transparent),
+    linear-gradient(transparent 20%, color-mix(in srgb, var(--song) 16%, transparent) 60%, transparent);
+  mix-blend-mode: screen;
+}
+
+.pass .scene::before {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 35%, color-mix(in srgb, var(--song) 38%, transparent));
+  content: '';
+}
