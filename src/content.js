@@ -2,8 +2,6 @@
 import austin from './assets/austin.webp'
 import pugs from './assets/pugs.webp'
 import sf6 from './assets/project-sf6.webp'
-import bikes from './assets/project-london-bikes.webp'
-import pyber from './assets/project-pyber.webp'
 import thisSite from './assets/project-site.webp'
 import barbell from './art/barbell.svg'
 
@@ -28,33 +26,14 @@ export const projects = [
     text: 'The city, the pass, and the car are drawn in code and driven by React.',
     image: thisSite,
     alt: 'The hairpin road on this site’s career page',
-    links: [{ label: 'See the code', href: 'https://github.com/adomer/Austin_Domer_Website' }],
+    code: 'https://github.com/adomer/Austin_Domer_Website',
   },
   {
     title: 'Street Fighter 6 analysis',
     text: 'Usage and matchup trends across the Master ranks. Scraped from Capcom’s site with Python, charted in Power BI.',
     image: sf6,
     alt: 'Power BI dashboard of Street Fighter 6 character usage by rank',
-    links: [{ label: 'Code and dashboard file', href: 'https://github.com/adomer/sf6AnalysisData' }],
-  },
-  {
-    title: 'London bike sharing',
-    text: 'How London rides, charted in Tableau from a Kaggle dataset.',
-    image: bikes,
-    alt: 'Tableau dashboard of London bike share rides',
-    links: [
-      {
-        label: 'Open the dashboard',
-        href: 'https://public.tableau.com/app/profile/austin.domer5220/viz/LondonBikeShares_16953569144440/Dashboard1?publish=yes',
-      },
-    ],
-  },
-  {
-    title: 'PyBer analysis',
-    text: 'Ride fares by type of city, worked out with pandas and Matplotlib. Bigger circles mean more drivers.',
-    image: pyber,
-    alt: 'Bubble chart of average fare against number of rides per city',
-    links: [{ label: 'See the code', href: 'https://github.com/adomer/PyBer_Analysis/tree/main' }],
+    code: 'https://github.com/adomer/sf6AnalysisData',
   },
 ]
 

@@ -16,7 +16,7 @@ const order = Object.keys(statuses)
 const pacific = (time) =>
   new Date(time).toLocaleString('en-US', { timeZone: 'America/Los_Angeles', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })
 
-export default function PassReport({ project, pager }) {
+export default function PassReport({ project, pager, code }) {
   const report = useReport(project.report)
 
   return (
@@ -32,9 +32,7 @@ export default function PassReport({ project, pager }) {
           {pager}
           <p className="fine">
             {report && <span>As of {pacific(report.generated_at)} PT</span>}
-            <a href={project.code} target="_blank" rel="noreferrer">
-              See the code
-            </a>
+            {code}
           </p>
         </div>
       </div>

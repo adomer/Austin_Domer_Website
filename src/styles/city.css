@@ -219,11 +219,32 @@
   color: var(--sign);
 }
 
-.pager {
+/* The bottom of each project: the arrows, then the link to its code */
+.foot {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-top: 6px;
+  margin-top: 12px;
+}
+
+.code {
+  color: #eef7f7;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration-color: var(--sign);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.code:hover {
+  color: var(--sign);
+}
+
+.pager {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
 }
 
 .pager button {

@@ -110,41 +110,14 @@
   min-height: 240px;
 }
 
-.report .foot {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 12px;
-}
-
-.report .foot > * {
+.report .foot .fine {
   margin: 0;
 }
 
 .report .foot span,
-.report .foot a {
+.report .code {
   display: block;
   width: fit-content;
-}
-
-/* Matches the links on the other projects */
-.report .foot a {
-  margin-top: 2px;
-  color: #eef7f7;
-  font-size: 15px;
-  font-weight: 600;
-  text-decoration-color: var(--sign);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-}
-
-.report .foot a:hover {
-  color: var(--sign);
-}
-
-.report .pager {
-  flex: none;
-  gap: 8px;
 }
 
 @media (max-width: 900px) {

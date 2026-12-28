@@ -129,7 +129,12 @@ function Projects() {
       </button>
     </div>
   )
-  if (project.report) return <PassReport project={project} pager={pager} />
+  const code = (
+    <a className="code" href={project.code} target="_blank" rel="noreferrer">
+      See the code
+    </a>
+  )
+  if (project.report) return <PassReport project={project} pager={pager} code={code} />
 
   return (
     <article className="panel">
@@ -137,14 +142,10 @@ function Projects() {
       <div className="words">
         <h2>{project.title}</h2>
         <p>{project.text}</p>
-        <p className="links">
-          {project.links.map((link) => (
-            <a key={link.href} href={link.href} target="_blank" rel="noreferrer">
-              {link.label}
-            </a>
-          ))}
-        </p>
-        {pager}
+        <div className="foot">
+          {pager}
+          {code}
+        </div>
       </div>
     </article>
   )
