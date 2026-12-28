@@ -1,0 +1,164 @@
+/* The pass report, the first card under Projects */
+.report .words {
+  padding-top: 16px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.report .score {
+  margin-top: 10px;
+  color: #fff;
+  font: 400 34px/1.1 var(--display);
+  text-shadow:
+    0 0 4px var(--sign),
+    0 0 20px var(--sign);
+}
+
+.report .bar {
+  display: flex;
+  gap: 3px;
+  height: 12px;
+  margin-top: 12px;
+}
+
+.report .bar i {
+  flex: 1 1 0;
+  border-radius: 2px;
+  background: var(--outcome);
+}
+
+.report .right {
+  --outcome: #38e8e0;
+}
+
+.report .miss {
+  --outcome: #ff6f91;
+}
+
+.report .alarm {
+  --outcome: #ffb23e;
+}
+
+.report .key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+.report .key li::before {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: 2px;
+  background: var(--outcome);
+  content: '';
+}
+
+.report dl {
+  margin: 4px 0 0;
+  font-size: 14px;
+}
+
+.report dl div {
+  display: grid;
+  grid-template-columns: 84px 1fr 1fr;
+  gap: 0 10px;
+  padding: 4px 0;
+  border-top: 1px solid #1f3a47;
+}
+
+.report dt {
+  grid-row: span 4;
+}
+
+.report dd {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.report dd span {
+  color: #a9c3c9;
+}
+
+.report .open {
+  color: #8df06a;
+}
+
+.report .chains,
+.report .trucks {
+  color: #ffb23e;
+}
+
+.report .closed,
+.report .held {
+  color: #ff6f91;
+}
+
+.report .fine {
+  margin-top: 14px;
+  color: #a9c3c9;
+  font-size: 13px;
+}
+
+/* About as tall as the report, so the buttons stay put when it arrives */
+.report .wait {
+  min-height: 240px;
+}
+
+.report .foot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.report .foot > * {
+  margin: 0;
+}
+
+.report .foot span,
+.report .foot a {
+  display: block;
+  width: fit-content;
+}
+
+/* Matches the links on the other projects */
+.report .foot a {
+  margin-top: 2px;
+  color: #eef7f7;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration-color: var(--sign);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.report .foot a:hover {
+  color: var(--sign);
+}
+
+.report .pager {
+  flex: none;
+  gap: 8px;
+}
+
+@media (max-width: 900px) {
+  .report .words {
+    padding: 12px 16px;
+  }
+}
+
+@media (max-width: 380px) {
+  .report dl {
+    font-size: 13px;
+  }
+
+  .report dl div {
+    grid-template-columns: 74px 1fr 1fr;
+  }
+}

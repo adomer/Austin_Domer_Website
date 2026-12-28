@@ -178,3 +178,36 @@ test.each([
   expect(fetch).toHaveBeenCalled()
   expect(screen.queryByRole('link')).not.toBeInTheDocument()
 })
+
+const pass = (pass_name, category, status, more) => ({ pass_id: pass_name, pass_name, category, status, snow_next_24h_in: 1.5, ...more })
+const report = {
+  generated_at: '2026-12-28T13:34:00+00:00',
+  passes: [pass('Carson Pass', 'open', 'R-0'), pass('Donner Summit', 'chains', 'R-1', { snow_next_24h_in: null }), pass('Ebbetts Pass', 'closed', 'RC')],
+  forecast_outcomes: { hit: 8, 'correct quiet day': 3, 'false alarm': 1 },
+}
+
+test('the pass report shows the score, and the worst passes first', async () => {
+  radioSays(async (url) => Response.json(url === projects[0].report ? report : null))
+  render(<App />)
+  press('Projects')
+  expect(await screen.findByText('11 of 12 right')).toBeInTheDocument()
+  expect(screen.getByText('1 false alarm')).toBeInTheDocument()
+  expect(screen.getByText('0 missed')).toBeInTheDocument()
+  const groups = [...document.querySelectorAll('.report dl div')].map((group) => [...group.children].map((part) => part.textContent))
+  expect(groups).toEqual([
+    ['Closed', 'Ebbetts 1.5'],
+    ['Chains or snow tires', 'Donner n/a'],
+    ['Open', 'Carson 1.5'],
+  ])
+  expect(screen.getByText('As of Dec 28, 5:34 AM PT')).toBeInTheDocument()
+})
+
+test('the pass report says so when it can’t be reached', async () => {
+  radioSays(async () => new Response('down', { status: 500 }))
+  render(<App />)
+  press('Projects')
+  expect(await screen.findByText(/can’t be reached/)).toBeInTheDocument()
+  press('Next project')
+  expect(heading(projects[1].title)).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Next project' })).toHaveFocus()
+})

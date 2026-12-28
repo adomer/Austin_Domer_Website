@@ -3,6 +3,7 @@ import { email, github, intro, projects, signs } from '../content.js'
 import street from '../art/city-street.webp'
 import car from '../art/city-car.webp'
 import carEdge from '../art/city-car-edge.webp'
+import PassReport from '../PassReport.jsx'
 import CityRain from './CityRain.jsx'
 import CityRoad from './CityRoad.jsx'
 import { usePhone } from '../hooks/useMedia.js'
@@ -111,9 +112,24 @@ function Panel({ sign }) {
 }
 
 function Projects() {
-  const [index, setIndex] = useState(0)
+  const [{ index, last }, setPage] = useState({ index: 0 })
   const project = projects[index]
-  const step = (by) => setIndex((index + by + projects.length) % projects.length)
+  const step = (by) => setPage({ index: (index + by + projects.length) % projects.length, last: by })
+  // The report is a different panel, so the pressed button is made anew. autoFocus keeps the keyboard on it.
+  const pager = (
+    <div className="pager">
+      <button onClick={() => step(-1)} aria-label="Previous project" autoFocus={last === -1}>
+        <Chevron flip />
+      </button>
+      <span>
+        {index + 1} of {projects.length}
+      </span>
+      <button onClick={() => step(1)} aria-label="Next project" autoFocus={last === 1}>
+        <Chevron />
+      </button>
+    </div>
+  )
+  if (project.report) return <PassReport project={project} pager={pager} />
 
   return (
     <article className="panel">
@@ -128,17 +144,7 @@ function Projects() {
             </a>
           ))}
         </p>
-        <div className="pager">
-          <button onClick={() => step(-1)} aria-label="Previous project">
-            <Chevron flip />
-          </button>
-          <span>
-            {index + 1} of {projects.length}
-          </span>
-          <button onClick={() => step(1)} aria-label="Next project">
-            <Chevron />
-          </button>
-        </div>
+        {pager}
       </div>
     </article>
   )

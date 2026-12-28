@@ -17,6 +17,13 @@ export const radioUrl = import.meta.env.VITE_RADIO_URL ?? 'https://austin-radio.
 
 export const projects = [
   {
+    title: 'Pass report',
+    text: 'Day-before snow forecast accuracy',
+    // Updated every morning by the winter_roads project. A new address here also needs a change to connect-src in firebase.json.
+    report: 'https://raw.githubusercontent.com/adomer/winter_roads/report/pass_report.json',
+    code: 'https://github.com/adomer/winter_roads',
+  },
+  {
     title: 'This website',
     text: 'The city, the pass, and the car are drawn in code and driven by React.',
     image: thisSite,
