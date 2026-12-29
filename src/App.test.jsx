@@ -190,7 +190,7 @@ test('the pass report shows the score, and the worst passes first', async () => 
   radioSays(async (url) => Response.json(url === projects[0].report ? report : null))
   render(<App />)
   press('Projects')
-  expect(await screen.findByText('11 of 12 right')).toBeInTheDocument()
+  expect(await screen.findByText('11 of 12 correct')).toBeInTheDocument()
   expect(screen.getByText('1 false alarm')).toBeInTheDocument()
   expect(screen.getByText('0 missed')).toBeInTheDocument()
   const groups = [...document.querySelectorAll('.report dl div')].map((group) => [...group.children].map((part) => part.textContent))

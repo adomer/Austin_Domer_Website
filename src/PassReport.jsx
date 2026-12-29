@@ -43,22 +43,22 @@ export default function PassReport({ project, pager, code }) {
 // The pipeline names four outcomes: 'hit', 'correct quiet day', 'miss', and 'false alarm'.
 function Score({ counts }) {
   const { hit = 0, 'correct quiet day': quiet = 0, miss = 0, 'false alarm': alarm = 0 } = counts
-  const right = hit + quiet
-  const total = right + miss + alarm
+  const correct = hit + quiet
+  const total = correct + miss + alarm
   if (!total) return null
 
   return (
     <>
       <p className="score">
-        {right} of {total} right
+        {correct} of {total} correct
       </p>
       <div className="bar" aria-hidden="true">
-        {right > 0 && <i className="right" style={{ flexGrow: right }} />}
+        {correct > 0 && <i className="correct" style={{ flexGrow: correct }} />}
         {miss > 0 && <i className="miss" style={{ flexGrow: miss }} />}
         {alarm > 0 && <i className="alarm" style={{ flexGrow: alarm }} />}
       </div>
       <ul className="key">
-        <li className="right">{right} right</li>
+        <li className="correct">{correct} correct</li>
         <li className="miss">{miss} missed</li>
         <li className="alarm">
           {alarm} false {alarm === 1 ? 'alarm' : 'alarms'}

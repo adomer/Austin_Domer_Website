@@ -27,7 +27,7 @@
   background: var(--outcome);
 }
 
-.report .right {
+.report .correct {
   --outcome: #38e8e0;
 }
 
@@ -127,6 +127,10 @@
 }
 
 @media (max-width: 380px) {
+  .report .key {
+    gap: 0 10px;
+  }
+
   .report dl {
     font-size: 13px;
   }
